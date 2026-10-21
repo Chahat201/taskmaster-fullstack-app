@@ -1,0 +1,25 @@
+
+name: TaskMaster Docker CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -f Dockerfile.frontend -t taskmaster-frontend:latest .
+
+      - name: Verify Docker image
+        run: docker image inspect taskmaster-frontend:latest
