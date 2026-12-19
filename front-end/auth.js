@@ -12,7 +12,7 @@ function signup() {
   .then(res => res.json())
   .then(data => {
     alert(data.message);
-    window.location.href = "login.html";
+    window.location.href = "index.html";
   });
 }
 
@@ -35,7 +35,7 @@ function login() {
 
     if (data.userId) {
       localStorage.setItem("userId", data.userId); // 🔥 save user
-      window.location.href = "index.html"; // 🔥 redirect
+      window.location.href = "dashboard.html"; // 🔥 redirect
     } else {
       alert("Invalid login");
     }
