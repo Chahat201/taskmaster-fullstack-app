@@ -1,5 +1,5 @@
 
-
+const API_BASE_URL = "https://taskmaster-backend-9ggm.onrender.com";
 const taskInput = document.getElementById("taskInput");
 const taskDate = document.getElementById("taskDate");
 const addTaskBtn = document.getElementById("addTaskBtn");
@@ -23,7 +23,7 @@ function fetchTasks() {
 
  console.log("USER ID:", userId); // 👈 add this
 
-  fetch(`http://localhost:5000/todos/${userId}`)
+  fetch(`${API_BASE_URL}/todos/${userId}`)
     .then(res => res.json())
     .then(data => {
     console.log("TASKS:", data);
@@ -47,7 +47,7 @@ function updateStats() {
 }
 // TOGGLE
 function toggleTask(id, completed) {
-  fetch(`http://localhost:5000/todos/${id}`, {
+  fetch(`${API_BASE_URL}/todos/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json"
@@ -59,7 +59,7 @@ function toggleTask(id, completed) {
 
 // DELETE
 function deleteTask(id) {
-  fetch(`http://localhost:5000/todos/${id}`, {
+  fetch(`${API_BASE_URL}/todos/${id}`, {
     method: "DELETE"
   })
   .then(() => fetchTasks());
@@ -70,7 +70,7 @@ function editTask(id, oldText) {
   const newText = prompt("Edit your task:", oldText);
 
   if (newText !== null && newText.trim() !== "") {
-    fetch(`http://localhost:5000/todos/${id}`, {
+    fetch(`${API_BASE_URL}/todos/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json"
@@ -146,7 +146,7 @@ function addTask() {
     return;
   }
 
-  fetch("http://localhost:5000/todos", {
+  fetch(`${API_BASE_URL}/todos`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -177,7 +177,7 @@ function deleteAll() {
   const confirmDelete = confirm("Are you sure you want to delete all tasks?");
   
   if (confirmDelete) {
-    fetch("http://localhost:5000/todos", {
+    fetch(`${API_BASE_URL}/todos`, {
       method: "DELETE"
     })
     .then(() => fetchTasks()) //  refresh list
@@ -190,7 +190,7 @@ function deleteAll() {
 // Clear completed tasks
 function clearCompleted() {
   console.log("clear completed clicked");
-  fetch("http://localhost:5000/todos/completed", {
+  fetch(`${API_BASE_URL}/todos/completed`, {
     method: "DELETE"
   })
   .then(() => fetchTasks())
