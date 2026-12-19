@@ -1,118 +1,204 @@
 # 📝 TaskMaster – Full Stack Productivity Dashboard
 
-🚀 A modern full-stack To-Do application built using MERN-style architecture with authentication, CRUD operations, filtering system, and analytics dashboard.
+A full-stack productivity and task management application built with **HTML, CSS, JavaScript, Node.js, Express.js and MongoDB**. TaskMaster provides secure user authentication, personalized task management, CRUD operations and an interactive analytics dashboard.
 
-This project is designed as a **real-world productivity system**, not just a basic to-do list.
-
----
+Built to demonstrate practical full-stack development, backend integration, containerization and DevOps fundamentals.
 
 ## 🌐 Live Demo
-Frontend: https://your-frontend-link.vercel.app  
-Backend API: https://your-backend-link.onrender.com  
 
----
+- **Frontend:** https://taskmaster-fullstack-app.vercel.app
+- **Backend API:** https://taskmaster-backend-9ggm.onrender.com
+- **GitHub Repository:** https://github.com/Chahat201/taskmaster-fullstack-app
 
-## 🌟 Overview
-TaskMaster helps users manage daily tasks with a clean dashboard UI and real-time productivity insights using charts.
+## ✨ Features
 
----
+### 🔐 User Authentication
+- User registration and login.
+- Backend-connected authentication.
+- User ID-based session handling using Local Storage.
+- Personalized task data for individual users.
 
-## ⚡ Features
-- User Signup & Login system  
-- User-specific task management  
-- Create, edit, delete tasks  
-- Mark tasks as completed  
-- Filter tasks (All / Pending / Completed)  
-- Clear completed tasks  
-- Dashboard analytics (Total / Completed / Pending)  
-- Doughnut chart for task distribution  
-- Weekly productivity line chart  
-- Fully responsive UI  
+### 📋 Task Management
+- Create, edit and delete tasks.
+- Mark tasks as completed.
+- Filter tasks by All, Pending and Completed.
+- Clear completed tasks.
+- Delete all tasks.
 
----
+### 📊 Productivity Dashboard
+- Real-time task statistics.
+- Total, Completed and Pending task counters.
+- Doughnut chart for task distribution.
+- Weekly productivity line chart.
+- Responsive dashboard interface.
 
 ## 🛠️ Tech Stack
-Frontend: HTML, CSS, JavaScript, Chart.js  
-Backend: Node.js, Express.js  
-Database: MongoDB, Mongoose  
 
----
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Data Visualization | Chart.js |
+| API Integration | REST APIs, Fetch API |
+| Containerization | Docker |
+| CI/CD | GitHub Actions |
+| Container Orchestration / Testing | Kubernetes, Kind |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
+| Version Control | Git, GitHub |
 
-## 🔐 Authentication Flow
-User signs up or logs in → userId stored in localStorage → all API requests use userId → backend returns user-specific tasks → UI updates dynamically.
+## 🏗️ Application Architecture
 
----
+**Data Flow:**
 
-## 🔄 Data Flow
-User → Frontend → Express API → MongoDB → Response → UI Update
+User → Frontend → Express.js REST API → MongoDB → API Response → Dashboard UI
 
----
+The frontend communicates with the backend through REST API requests. The backend processes authentication and task operations, interacts with MongoDB and returns user-specific data to the frontend.
+
+## 🔑 Authentication Flow
+
+1. New users register through the signup page.
+2. Existing users log in using their credentials.
+3. The backend validates the login request.
+4. The returned user ID is stored in Local Storage.
+5. Users are redirected to the productivity dashboard.
+6. Task operations use the associated user ID to retrieve personalized data.
 
 ## 📂 Project Structure
-backend/  
-├── models/ (Todo.js, User.js)  
-├── server.js  
-├── .env  
-└── package.json  
 
-frontend/  
-├── index.html  
-├── login.html  
-├── signup.html  
-├── script.js  
-└── style.css  
+```text
+taskmaster-fullstack-app/
+│
+├── backend/
+│   ├── models/
+│   │   ├── Todo.js
+│   │   └── User.js
+│   ├── server.js
+│   ├── package.json
+│   └── .env
+│
+├── front-end/
+│   ├── index.html
+│   ├── signup.html
+│   ├── dashboard.html
+│   ├── auth.js
+│   ├── script.js
+│   └── style.css
+│
+├── .github/
+│   └── workflows/
+│
+└── README.md
+```
 
----
+## ⚙️ Run Locally
 
-## 🚀 How to Run Locally
-1. Clone repo: git clone https://github.com/Chahat201/taskmaster  
-2. Install backend dependencies: npm install  
-3. Add .env file with MONGO_URI  
-4. Run backend: node server.js  
-5. Open frontend: open index.html in browser  
+### 1. Clone the repository
 
----
+```bash
+git clone https://github.com/Chahat201/taskmaster-fullstack-app.git
+cd taskmaster-fullstack-app
+```
 
-## 🌍 Deployment
-Frontend: Vercel / Netlify → https://your-frontend-link.vercel.app  
-Backend: Render / Railway → https://your-backend-link.onrender.com  
+### 2. Install backend dependencies
 
----
+```bash
+cd backend
+npm install
+```
 
-## 🧠 Challenges Faced
-Handling user-specific authentication using userId  
-Managing frontend-backend integration  
-Designing responsive dashboard UI  
-Implementing charts with dynamic data  
-Structuring full-stack architecture  
+### 3. Configure environment variables
 
----
+Create a `.env` file inside the backend directory:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+PORT=5000
+```
+
+Use your own MongoDB connection string. Never commit credentials or environment secrets to GitHub.
+
+### 4. Start the backend
+
+```bash
+node server.js
+```
+
+### 5. Run the frontend
+
+Open the `front-end` folder in VS Code and launch `index.html` using Live Server.
+
+The login page will open first. After successful authentication, users can access the dashboard.
+
+## 🐳 DevOps & Deployment
+
+TaskMaster also explores containerization and DevOps practices.
+
+- **Docker:** Containerization of the application.
+- **GitHub Actions:** Automated workflow integration.
+- **Kubernetes:** Container orchestration concepts and local testing using Kind.
+- **Vercel:** Frontend deployment.
+- **Render:** Backend deployment.
+- **Git & GitHub:** Source code management and version control.
+
+### Deployment Architecture
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Source Control | GitHub |
 
 ## 📡 API Endpoints
-Auth: POST /signup, POST /login  
-Tasks: GET /todos/:userId, POST /todos, PUT /todos/:id, DELETE /todos/:id, DELETE /todos/completed  
 
----
+### Authentication
 
-## 📈 Highlights
-- Dashboard-style UI with charts  
-- Full CRUD functionality  
-- User-based data handling  
-- Real-world full-stack architecture  
-- Interactive and responsive design  
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/signup` | Register a new user |
+| POST | `/login` | Authenticate a user |
 
----
+### Task Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/todos/:userId` | Fetch user-specific tasks |
+| POST | `/todos` | Create a task |
+| PUT | `/todos/:id` | Update a task |
+| DELETE | `/todos/:id` | Delete a task |
+| DELETE | `/todos/completed` | Delete completed tasks |
+
+## 🧠 Challenges & Learnings
+
+- Integrating frontend authentication with backend APIs.
+- Managing user-specific task data.
+- Implementing complete CRUD functionality.
+- Connecting MongoDB with Express.js.
+- Building dynamic charts using Chart.js.
+- Containerizing applications with Docker.
+- Exploring CI/CD workflows and Kubernetes fundamentals.
+- Deploying and connecting frontend and backend services in production.
 
 ## 🚀 Future Improvements
-JWT Authentication ,bcrypt password hashing, 
-dark mode
-task priority system
-drag & drop tasks
-mobile optimization
+
+- JWT-based authentication.
+- Password hashing and enhanced security.
+- Dark mode.
+- Task priority and deadline reminders.
+- Drag-and-drop task management.
+- Further mobile UI optimization.
+
+## 👩‍💻 Author
+
+**Chahat Sharma**
+
+Computer Science Engineering Student | Full Stack Developer | Exploring DevOps & AI/ML
+
+- GitHub: https://github.com/Chahat201
+- LinkedIn: https://www.linkedin.com/in/chahat1/
 
 ---
 
-## 👩‍💻 Author
-Chahat– Full Stack Developer (Learning Phase)
-
-⭐ If you like this project, give it a star!
+⭐ If you find this project useful, consider giving it a star!
