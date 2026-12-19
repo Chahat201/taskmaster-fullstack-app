@@ -196,9 +196,11 @@ TaskMaster also explores containerization and DevOps practices.
 
 Computer Science Engineering Student | Full Stack Developer | Exploring DevOps & AI/ML
 
-- GitHub: https://github.com/Chahat201
+## 🔗 Connect & Explore
+- 🌐 Live Demo : https://taskmaster-fullstack-app.vercel.app
+- GitHub: https://github.com/Chahat201/
 - LinkedIn: https://www.linkedin.com/in/chahat1/
-
+- 🌐Portfolio: https://chahat-portfolio-three.vercel.app/
 ---
 
 ⭐ If you find this project useful, consider giving it a star!
