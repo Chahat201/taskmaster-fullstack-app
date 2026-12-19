@@ -192,7 +192,7 @@ TaskMaster also explores containerization and DevOps practices.
 
 ## 👩‍💻 Author
 
-**Chahat Sharma**
+**Chahat**
 
 Computer Science Engineering Student | Full Stack Developer | Exploring DevOps & AI/ML
 
